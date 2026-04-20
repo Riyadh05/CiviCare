@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- SIDEBAR -->
+  <div class="w-72 bg-emerald-600 text-white flex flex-col min-h-screen">
+    <div class="p-6">
+      <div class="flex items-center gap-3">
+        <div class="text-3xl"></div>
+        <div>
+          <h1 class="text-2xl font-bold">CiviCare</h1>
+          <p class="text-xs tracking-widest -mt-1">SMART CITY</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Info -->
+    <div class="px-6 py-4 flex items-center gap-3 border-t border-emerald-500">
+      <div class="w-10 h-10 bg-white text-emerald-600 rounded-full flex items-center justify-center font-bold text-xl">M</div>
+      <div>
+        <p id="user-name" class="font-semibold"></p>
+        <p class="text-xs text-emerald-200">User</p>
+      </div>
+    </div>
+
+    <!-- Menu -->
+    <nav class="flex-1 px-3 py-4 space-y-1">
+      <a href="../index.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-home w-5"></i>
+        <span class="font-medium">Home</span>
+      </a>
+      <a href="index.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-500 font-medium">
+        <i class="fas fa-tachometer-alt w-5"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="buat-laporan.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-plus-circle w-5"></i>
+        <span>Create Report</span>
+      </a>
+      <a href="laporan-saya.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-file-alt w-5"></i>
+        <span>My Report</span>
+      <a href="aktivitas.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-chart-line w-5"></i>
+        <span>My Activity</span>
+      </a>
+      <a href="peta-pengaduan.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-map-marker-alt w-5"></i>
+        <span>Complaint Map</span>
+      </a>
+      <a href="notifikasi.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-bell w-5"></i>
+        <span>Notifications</span>
+      </a>
+      <a href="profil.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-user w-5"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <!-- Logout -->
+    <div class="p-6 border-t border-emerald-500">
+      <a onclick="logout()" class="flex items-center gap-3 text-red-300 hover:text-red-200 transition cursor-pointer">
+        <i class="fas fa-arrow-right-from-bracket"></i>
+        <span class="font-medium">Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 p-8">
+    <h1 class="text-3xl font-semibold">Welcome back, <span id="welcome-name" class="text-emerald-600"></span> 👋</h1>
+    <p class="text-gray-600 mt-1">Here's your report overview</p>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+      <div class="bg-white rounded-3xl p-6 shadow">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-emerald-100 rounded-2xl flex items-center justify-center text-2xl">📄</div>
+          <div>
+            <p class="text-gray-500 text-sm">Total Reports</p>
+            <p id="total-reports" class="text-4xl font-bold text-emerald-600">0</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl p-6 shadow">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-amber-100 rounded-2xl flex items-center justify-center text-2xl">⏳</div>
+          <div>
+            <p class="text-gray-500 text-sm">Processing</p>
+            <p id="processing" class="text-4xl font-bold text-amber-600">0</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl p-6 shadow">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-green-100 rounded-2xl flex items-center justify-center text-2xl">✅</div>
+          <div>
+            <p class="text-gray-500 text-sm">Completed</p>
+            <p id="completed" class="text-4xl font-bold text-green-600">0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mt-10">
+      <h3 class="font-semibold mb-4">Quick Actions</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a href="buat-laporan.html" class="bg-white rounded-3xl p-6 flex flex-col items-center hover:shadow-md transition">
+          <div class="w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-3xl">➕</div>
+          <p class="mt-4 font-medium">New Report</p>
+        </a>
+        <a href="peta-pengaduan.html" class="bg-white rounded-3xl p-6 flex flex-col items-center hover:shadow-md transition">
+          <div class="w-12 h-12 bg-blue-500 text-white rounded-2xl flex items-center justify-center text-3xl">📍</div>
+          <p class="mt-4 font-medium">View Map</p>
+        </a>
+        <a href="aktivitas.html" class="bg-white rounded-3xl p-6 flex flex-col items-center hover:shadow-md transition">
+          <div class="w-12 h-12 bg-purple-500 text-white rounded-2xl flex items-center justify-center text-3xl">📊</div>
+          <p class="mt-4 font-medium">Activity</p>
+        </a>
+        <a href="notifikasi.html" class="bg-white rounded-3xl p-6 flex flex-col items-center hover:shadow-md transition">
+          <div class="w-12 h-12 bg-orange-500 text-white rounded-2xl flex items-center justify-center text-3xl">🛎️</div>
+          <p class="mt-4 font-medium">Notifications</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Recent Reports -->
+    <div class="mt-12">
+      <h3 class="font-semibold mb-4">Recent Reports</h3>
+      <div class="bg-white rounded-3xl p-10 text-center text-gray-500">
+        No reports yet. Create your first report!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ambil nama user dari localStorage
+    const nama = localStorage.getItem('nama') || 'User';
+    document.getElementById('welcome-name').textContent = nama;
+    document.getElementById('user-name').textContent = nama;
+
+    function logout() {
+      if (confirm("Yakin ingin logout?")) {
+        localStorage.clear();
+        window.location.href = '../login.html';
+      }
+    }
+  </script>
+</body>
+</html>

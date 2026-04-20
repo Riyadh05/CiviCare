@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CiviCare - Smart City Complaint System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+
+  <!-- HEADER -->
+  <header class="bg-emerald-600 text-white sticky top-0 z-50">
+    <div class="max-w-screen-2xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button onclick="togglePublicSidebar()" class="text-3xl hover:text-emerald-200 transition">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div>
+          <h1 class="text-3xl font-bold">CiviCare</h1>
+          <p class="text-xs -mt-1 tracking-widest">SMART CITY SYSTEM</p>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+        <a href="#" class="hover:underline">Services</a>
+        <a href="#" class="hover:underline">City Data</a>
+        <a href="#" class="hover:underline">How It Works</a>
+        <a href="#" class="hover:underline">FAQ</a>
+      </nav>
+
+      <button onclick="checkLoginBeforeReport()" 
+              class="bg-white text-emerald-700 px-7 py-3 rounded-full font-semibold hover:bg-emerald-50 transition">
+        Report Now
+      </button>
+    </div>
+  </header>
+
+  <!-- PUBLIC SIDEBAR -->
+  <div id="public-sidebar" class="fixed inset-y-0 left-0 w-72 bg-white shadow-2xl -translate-x-full transition-transform duration-300 z-[100] overflow-y-auto">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-emerald-600">CiviCare</h1>
+        <button onclick="togglePublicSidebar()" class="text-3xl text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+
+      <nav class="space-y-2">
+        <a href="index.html" onclick="togglePublicSidebar()" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-50">
+          <i class="fas fa-home"></i><span>Home</span>
+        </a>
+        <a href="user/peta-pengaduan.html" onclick="togglePublicSidebar()" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-50">
+          <i class="fas fa-map-marker-alt"></i><span>Complaint Map</span>
+        </a>
+        <a onclick="checkLoginBeforeReport(); togglePublicSidebar()" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-50">
+          <i class="fas fa-plus-circle"></i><span>Create a Report</span>
+        </a>
+        <a href="#" onclick="togglePublicSidebar()" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-50">
+          <i class="fas fa-newspaper"></i><span>News & Info</span>
+        </a>
+        <a href="#" onclick="togglePublicSidebar()" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-50">
+          <i class="fas fa-info-circle"></i><span>About Us</span>
+        </a>
+      </nav>
+
+      <div class="mt-12">
+        <button onclick="goToDashboard(); togglePublicSidebar()" 
+                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-3xl font-semibold flex items-center justify-center gap-2">
+          <i class="fas fa-tachometer-alt"></i>
+          Go to Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="bg-emerald-600 text-white py-16">
+    <div class="max-w-screen-2xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="bg-white/20 px-4 py-1 rounded-full text-sm">Official Smart City Platform</span>
+          <h1 class="text-5xl font-bold leading-tight mt-6">A Smarter City Starts With Your Voice.</h1>
+          <p class="mt-6 text-xl text-emerald-100">
+            CiviCare connects citizens directly with city authorities. Report issues, track resolutions, and watch your community improve — in real time.
+          </p>
+          <div class="mt-10 flex gap-4">
+            <button onclick="checkLoginBeforeReport()" class="bg-white text-emerald-700 px-8 py-4 rounded-3xl font-semibold flex items-center gap-2">
+              Submit a Report
+            </button>
+            <button onclick="window.location.href='user/peta-pengaduan.html'" class="border border-white px-8 py-4 rounded-3xl font-semibold">Explore Map</button>
+          </div>
+        </div>
+
+        <!-- Live City Pulse -->
+        <div class="bg-white text-gray-800 rounded-3xl p-8 shadow-2xl">
+          <h3 class="flex justify-between mb-6 text-xl font-semibold">LIVE CITY PULSE <span class="text-emerald-600 text-sm">Today's Activity</span></h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-emerald-50 rounded-2xl p-6"><p class="text-sm">Total Reports</p><p class="text-5xl font-bold">3</p></div>
+            <div class="bg-emerald-50 rounded-2xl p-6"><p class="text-sm">Resolved</p><p class="text-5xl font-bold">1</p></div>
+            <div class="bg-emerald-50 rounded-2xl p-6"><p class="text-sm">In Progress</p><p class="text-5xl font-bold">1</p></div>
+            <div class="bg-emerald-50 rounded-2xl p-6"><p class="text-sm">Resolution Rate</p><p class="text-5xl font-bold">33%</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="max-w-screen-2xl mx-auto px-6 -mt-8 relative z-10">
+    <div class="bg-white rounded-3xl shadow-xl flex items-center p-3">
+      <i class="fas fa-search text-gray-400 ml-6 text-2xl"></i>
+      <input type="text" placeholder="Cari laporan atau layanan..." class="flex-1 ml-4 outline-none text-lg">
+      <button class="bg-emerald-600 text-white px-10 py-4 rounded-3xl">Search</button>
+    </div>
+  </div>
+
+  <!-- QUICK SERVICES -->
+  <div class="max-w-screen-2xl mx-auto px-6 py-16">
+    <h2 class="text-2xl font-semibold mb-6">Quick Services</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div onclick="checkLoginBeforeReport()" class="bg-white rounded-3xl p-8 text-center cursor-pointer hover:shadow-xl">📢 Reporting</div>
+      <div class="bg-white rounded-3xl p-8 text-center cursor-pointer hover:shadow-xl">📋 Activity</div>
+      <div onclick="window.location.href='user/peta-pengaduan.html'" class="bg-white rounded-3xl p-8 text-center cursor-pointer hover:shadow-xl">🗺️ Complaint Map</div>
+      <div onclick="window.location.href='login.html'" class="bg-white rounded-3xl p-8 text-center cursor-pointer hover:shadow-xl">👤 Account</div>
+    </div>
+  </div>
+
+  <!-- REPORT CATEGORIES -->
+  <div class="max-w-screen-2xl mx-auto px-6 py-12 bg-gray-50">
+    <h2 class="text-2xl font-semibold mb-6">Report Categories</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-3xl p-6 flex items-center gap-4 hover:shadow-md cursor-pointer">
+        <span class="text-4xl">💡</span>
+        <div><p class="font-semibold">Street Lighting</p><p class="text-sm text-gray-500">0 reports</p></div>
+      </div>
+      <div class="bg-white rounded-3xl p-6 flex items-center gap-4 hover:shadow-md cursor-pointer">
+        <span class="text-4xl">🗑️</span>
+        <div><p class="font-semibold">Waste & Trash</p><p class="text-sm text-gray-500">0 reports</p></div>
+      </div>
+      <div class="bg-white rounded-3xl p-6 flex items-center gap-4 hover:shadow-md cursor-pointer">
+        <span class="text-4xl">🚰</span>
+        <div><p class="font-semibold">Water & Drainage</p><p class="text-sm text-gray-500">0 reports</p></div>
+      </div>
+      <!-- Bisa ditambah kategori lain sesuai kebutuhan -->
+    </div>
+  </div>
+
+  <!-- BUILDING A BETTER CITY -->
+  <div class="max-w-screen-2xl mx-auto px-6 py-16 bg-emerald-50">
+    <div class="text-center">
+      <span class="text-emerald-600 text-sm font-medium">Real-time Impact</span>
+      <h2 class="text-4xl font-bold mt-2">Building a better city, together.</h2>
+      <p class="text-gray-600 mt-3">Every report contributes to a smarter, safer, more responsive Jakarta.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+      <div class="bg-white rounded-3xl p-8 text-center"><p class="text-5xl font-bold text-emerald-600">3</p><p class="text-gray-600 mt-2">Total Reports</p></div>
+      <div class="bg-white rounded-3xl p-8 text-center"><p class="text-5xl font-bold text-emerald-600">1</p><p class="text-gray-600 mt-2">Resolved</p></div>
+      <div class="bg-white rounded-3xl p-8 text-center"><p class="text-5xl font-bold text-emerald-600">1</p><p class="text-gray-600 mt-2">In Progress</p></div>
+      <div class="bg-white rounded-3xl p-8 text-center"><p class="text-5xl font-bold text-emerald-600">33%</p><p class="text-gray-600 mt-2">Resolution Rate</p></div>
+    </div>
+  </div>
+
+  <!-- HOW CIVICARE WORKS -->
+  <div class="max-w-screen-2xl mx-auto px-6 py-20">
+    <h2 class="text-3xl font-semibold text-center mb-12">How CiviCare Works</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="w-16 h-16 mx-auto bg-emerald-100 rounded-2xl flex items-center justify-center text-4xl">1️⃣</div>
+        <h4 class="font-semibold mt-6">Submit Your Report</h4>
+        <p class="text-gray-600 mt-2">Describe the issue, attach a photo, and pinpoint the location on the map.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 mx-auto bg-emerald-100 rounded-2xl flex items-center justify-center text-4xl">2️⃣</div>
+        <h4 class="font-semibold mt-6">Track in Real Time</h4>
+        <p class="text-gray-600 mt-2">Watch as your report moves from pending to processing to resolved.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 mx-auto bg-emerald-100 rounded-2xl flex items-center justify-center text-4xl">3️⃣</div>
+        <h4 class="font-semibold mt-6">Get Notified</h4>
+        <p class="text-gray-600 mt-2">Receive instant updates and confirmation when your issue is fixed.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-screen-2xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-12">
+        <div>
+          <h1 class="text-3xl font-bold">CiviCare</h1>
+          <p class="text-emerald-400 mt-2">An official public complaint platform connecting citizens with city authorities for a smarter, more responsive Jakarta.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Platform</h4>
+          <ul class="space-y-2 text-sm">
+            <li>Submit Report</li>
+            <li>My Activity</li>
+            <li>Dashboard</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Contact</h4>
+          <p class="text-sm">Hotline: 112 (24/7)</p>
+          <p class="text-sm">support@civicare.id</p>
+          <p class="text-sm mt-4">Jakarta, Indonesia</p>
+        </div>
+      </div>
+      <div class="text-center text-xs text-gray-500 mt-16">
+        © 2026 CiviCare Smart City System. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function togglePublicSidebar() {
+      document.getElementById('public-sidebar').classList.toggle('-translate-x-full');
+    }
+
+    function checkLoginBeforeReport() {
+      if (!localStorage.getItem('isLoggedIn')) {
+        if (confirm("Untuk membuat laporan, Anda harus login terlebih dahulu.\n\nLogin sekarang?")) {
+          window.location.href = 'login.html';
+        }
+      } else {
+        window.location.href = 'user/buat-laporan.html';
+      }
+    }
+
+    function goToDashboard() {
+      if (!localStorage.getItem('isLoggedIn')) {
+        alert("Silakan login terlebih dahulu untuk masuk ke Dashboard.");
+        window.location.href = 'login.html';
+      } else {
+        window.location.href = 'user/index.html';
+      }
+    }
+  </script>
+</body>
+</html>
